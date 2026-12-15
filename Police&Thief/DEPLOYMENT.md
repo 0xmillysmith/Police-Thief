@@ -30,18 +30,24 @@ Populate:
 ---
 
 ## 3. Multiplayer Server Deployment (Node.js + Socket.IO)
-Deploy `server/` to Render, Railway, Fly.io, or any Node.js host:
-- Build command: `npm --prefix server install && npm --prefix server run build`
-- Start command: `npm --prefix server run start`
+Deploy `server/` as `police-and-thief-server` to Render, Railway, Fly.io, or another persistent Node.js host. Set the service root directory to `Police&Thief/server/`. The server keeps multiplayer rooms in memory and uses Socket.IO connections, so it must run as a long-lived Node process; do not deploy it as a Vercel serverless function.
+
+- Build command: `npm run build`
+- Start command: `npm run start`
 - Health check: `GET /health` -> `{ ok: true }`
+- Set `CLIENT_ORIGIN` to the deployed frontend origin (for example, `https://your-project.vercel.app`). For multiple allowed origins, separate them with commas.
 
 ---
 
 ## 4. Frontend Deployment (React + Vite)
-Deploy `client/` to Vercel, Netlify, or Cloudflare Pages:
-- Build command: `npm install && npm run build` (root directory: `client/`)
+Deploy the Vite frontend to Vercel as `police-and-thief-client`:
+- Set the Vercel project root directory to `Police&Thief/client/`.
+- Build command: `npm run build`
 - Output directory: `dist`
-- Note: `vite.config.ts` sets `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` for Zama Relayer SDK WASM threads. Ensure your static host includes matching response headers if needed (e.g. via `vercel.json` / `_headers`).
+- Set `VITE_SERVER_URL` to the public URL of the persistent multiplayer server (for example, `https://your-server.example.com`), and set `VITE_CONTRACT_ADDRESS` to the deployed contract address.
+- `client/vercel.json` applies the COOP/COEP headers required by Zama Relayer SDK WASM threads and rewrites frontend paths to `index.html`.
+- Vercel serves only the public frontend. There is no Vercel service binding or internal-only service: the browser connects directly to the separately hosted Socket.IO server at `VITE_SERVER_URL`.
+- `contracts/` is a Hardhat project for compiling/testing/deploying the smart contract; it is not a Vercel application service.
 
 ---
 

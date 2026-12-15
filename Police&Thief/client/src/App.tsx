@@ -18,7 +18,8 @@ import {
 } from "./blockchain/fhevmClient";
 import { soundEngine } from "./audio/soundEngine";
 
-const SERVER_URL = (import.meta.env.VITE_SERVER_URL as string | undefined) || "http://localhost:3001";
+const SERVER_URL =
+  import.meta.env.VITE_SERVER_URL || (import.meta.env.DEV ? "http://localhost:3001" : "");
 
 function getOrCreatePlayerId(): string {
   const key = "police_thief_player_id";
@@ -55,6 +56,13 @@ export const App: React.FC = () => {
 
   // Connect Socket.IO once
   useEffect(() => {
+    if (!SERVER_URL) {
+      setError(
+        "Multiplayer server URL is not configured. Set VITE_SERVER_URL in the frontend deployment."
+      );
+      return;
+    }
+
     const socket = io(SERVER_URL, { transports: ["websocket", "polling"] });
     socketRef.current = socket;
 
