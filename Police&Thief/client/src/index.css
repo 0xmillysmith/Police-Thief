@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg-asphalt: #0e1420;
+  --bg-panel: #161f30;
+  --accent-police: #2563eb;
+  --accent-thief: #ea580c;
+  --accent-gold: #f5b82e;
+  --accent-ochre: #c86d3b;
+  --text-sand: #f8f4ec;
+}
+
+body {
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-asphalt);
+  color: var(--text-sand);
+  overflow-x: hidden;
+}
+
+.font-arcade {
+  font-family: "Chakra Petch", "Outfit", sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Tactile arcade button bevels */
+.arcade-btn {
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.arcade-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.arcade-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Subtle African geometric border accent */
+.kente-trim {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f5b82e 0px,
+    #f5b82e 12px,
+    #ea580c 12px,
+    #ea580c 24px,
+    #2563eb 24px,
+    #2563eb 36px,
+    #10b981 36px,
+    #10b981 48px
+  );
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}

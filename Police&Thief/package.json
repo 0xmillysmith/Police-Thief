@@ -1,0 +1,16 @@
+{
+  "name": "police-and-thief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "POLICE & THIEF — African-Inspired Confidential Multiplayer Arcade Game on Zama FHEVM",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:contracts": "npm --prefix contracts run compile",
+    "test:contracts": "npm --prefix contracts run test",
+    "build:server": "npm --prefix server run build",
+    "test:server": "npm --prefix server run test",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:contracts && npm run build:server && npm run build:client"
+  }
+}

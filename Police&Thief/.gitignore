@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Hardhat
+contracts/cache/
+contracts/artifacts/
+contracts/types/
+contracts/typechain-types/
+contracts/deployments/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
